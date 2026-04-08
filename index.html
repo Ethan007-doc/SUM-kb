@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>甲下黑素瘤知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="logo"><span class="logo-icon">🔬</span> SUM 知识库</a>
+  </div>
+  <div class="sidebar-nav">
+    <a href="index.html" class="nav-link nav-home active">🏠 首页</a>
+
+    <div class="nav-group">
+      <div class="nav-group-title" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 甲的解剖 <span class="badge">5</span>
+      </div>
+      <div class="nav-group-items">
+        <a href="anatomy/nail-unit.html" class="nav-link">甲单元总论</a>
+        <a href="anatomy/nail-matrix.html" class="nav-link">甲母质</a>
+        <a href="anatomy/nail-bed.html" class="nav-link">甲床与甲板</a>
+        <a href="anatomy/nail-folds.html" class="nav-link">甲皱襞与甲小皮</a>
+        <a href="anatomy/melanocytes.html" class="nav-link">甲黑素细胞</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title open" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 核心概念 <span class="badge">15</span>
+      </div>
+      <div class="nav-group-items open">
+        <a href="concepts/subungual-melanoma.html" class="nav-link">甲下黑素瘤</a>
+        <a href="concepts/longitudinal-melanonychia.html" class="nav-link">甲纵行黑甲</a>
+        <a href="concepts/nail-matrix-nevus.html" class="nav-link">甲母痣</a>
+        <a href="concepts/hutchinson-sign.html" class="nav-link">Hutchinson征</a>
+        <a href="concepts/abcdef-rule.html" class="nav-link">ABCDEF法则</a>
+        <a href="concepts/dermoscopy.html" class="nav-link">皮肤镜检查</a>
+        <a href="concepts/breslow-thickness.html" class="nav-link">Breslow厚度</a>
+        <a href="concepts/clark-level.html" class="nav-link">Clark分级</a>
+        <a href="concepts/tnm-staging.html" class="nav-link">TNM分期</a>
+        <a href="concepts/slnb.html" class="nav-link">前哨淋巴结活检</a>
+        <a href="concepts/immunohistochemistry.html" class="nav-link">免疫组化</a>
+        <a href="concepts/surgical-margin.html" class="nav-link">手术切缘</a>
+        <a href="concepts/amputation.html" class="nav-link">截指术</a>
+        <a href="concepts/immunotherapy.html" class="nav-link">免疫治疗</a>
+        <a href="concepts/targeted-therapy.html" class="nav-link">靶向治疗</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title open" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 诊断方法 <span class="badge">5</span>
+      </div>
+      <div class="nav-group-items open">
+        <a href="methods/dermoscopy-method.html" class="nav-link">皮肤镜</a>
+        <a href="methods/biopsy.html" class="nav-link">病理活检</a>
+        <a href="methods/imaging.html" class="nav-link">影像学检查</a>
+        <a href="methods/genetic-testing.html" class="nav-link">基因检测</a>
+        <a href="methods/rcm.html" class="nav-link">反射式共聚焦显微镜</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title open" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 关键学者 <span class="badge">4</span>
+      </div>
+      <div class="nav-group-items open">
+        <a href="people/haneke.html" class="nav-link">Eckart Haneke</a>
+        <a href="people/braun.html" class="nav-link">Ralph P. Braun</a>
+        <a href="people/koga.html" class="nav-link">Hiroshi Koga</a>
+        <a href="people/nakamura.html" class="nav-link">Yasuhiro Nakamura</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 文献库 <span class="badge">215</span>
+      </div>
+      <div class="nav-group-items">
+        <a href="literature/index.html" class="nav-link">📚 文献总览</a>
+        <a href="literature/clinical.html" class="nav-link">1. 临床与预后</a>
+        <a href="literature/genomics.html" class="nav-link">2. 基因组与分子</a>
+        <a href="literature/immune.html" class="nav-link">3. 免疫微环境</a>
+        <a href="literature/treatment.html" class="nav-link">4. 治疗</a>
+        <a href="literature/diagnosis.html" class="nav-link">5. 诊断与AI</a>
+        <a href="literature/reviews.html" class="nav-link">6. 综述</a>
+        <a href="literature/basic.html" class="nav-link">7. 基础研究</a>
+        <a href="literature/prame.html" class="nav-link">8. PRAME</a>
+        <a href="literature/desmoplastic.html" class="nav-link">9. 促结缔组织增生型</a>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+        <span class="caret"></span> 索引页 <span class="badge">4</span>
+      </div>
+      <div class="nav-group-items">
+        <a href="index-pages/concepts-index.html" class="nav-link">💡 概念索引</a>
+        <a href="index-pages/methods-index.html" class="nav-link">🔬 方法索引</a>
+        <a href="index-pages/people-index.html" class="nav-link">👤 学者索引</a>
+        <a href="index-pages/literature-index.html" class="nav-link">📖 文献索引</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="hero-section">
+    <div class="hero-eyebrow">Subungual Melanoma · Knowledge Base</div>
+    <h1 class="hero-title">甲下黑素瘤<span class="accent">知识库</span></h1>
+    <p class="hero-sub">
+      系统整理甲下黑素瘤的<b>诊断</b>、<b>分期</b>、<b>治疗</b>与<b>预后</b>知识<br>
+      每个概念、每种方法、每位学者——都能交叉溯源
+    </p>
+  </div>
+
+  <div class="stats-row">
+    <a href="literature/index.html" class="stat-item"><div class="stat-num">215</div><div class="stat-label">篇学术文献</div></a>
+    <a href="index-pages/concepts-index.html" class="stat-item"><div class="stat-num">15</div><div class="stat-label">个核心概念</div></a>
+    <a href="index-pages/methods-index.html" class="stat-item"><div class="stat-num">5</div><div class="stat-label">种诊断方法</div></a>
+    <a href="index-pages/people-index.html" class="stat-item"><div class="stat-num">4</div><div class="stat-label">位关键学者</div></a>
+  </div>
+
+  <div class="main-inner">
+    <div class="nav-cards">
+      <a href="literature/index.html" class="nav-card">
+        <span class="nav-card-icon">📚</span>
+        <div class="nav-card-title">文献库</div>
+        <div class="nav-card-sub">215篇 · 9大类别</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+      <a href="index-pages/concepts-index.html" class="nav-card">
+        <span class="nav-card-icon">💡</span>
+        <div class="nav-card-title">核心概念索引</div>
+        <div class="nav-card-sub">15 个关键概念解析</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+      <a href="index-pages/methods-index.html" class="nav-card">
+        <span class="nav-card-icon">🔬</span>
+        <div class="nav-card-title">诊断方法索引</div>
+        <div class="nav-card-sub">5 种核心诊断技术</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+      <a href="index-pages/people-index.html" class="nav-card">
+        <span class="nav-card-icon">👤</span>
+        <div class="nav-card-title">关键学者索引</div>
+        <div class="nav-card-sub">4 位领域先驱</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+      <a href="graph.html" class="nav-card">
+        <span class="nav-card-icon">🕸️</span>
+        <div class="nav-card-title">知识图谱</div>
+        <div class="nav-card-sub">交互式概念关系网络</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+      <a href="key-papers/bastian-2023.html" class="nav-card">
+        <span class="nav-card-icon">⭐</span>
+        <div class="nav-card-title">重点文献详解</div>
+        <div class="nav-card-sub">5 篇核心论文深度解读</div>
+        <span class="nav-card-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- 核心概念 -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">核心概念</h2>
+        <div class="section-count">TOP 15</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="tag-cloud">
+        <a href="concepts/subungual-melanoma.html" class="tag tier-1">甲下黑素瘤<span class="tag-n">58</span></a>
+        <a href="concepts/dermoscopy.html" class="tag tier-1">皮肤镜检查<span class="tag-n">52</span></a>
+        <a href="concepts/breslow-thickness.html" class="tag tier-1">Breslow厚度<span class="tag-n">48</span></a>
+        <a href="concepts/hutchinson-sign.html" class="tag tier-2">Hutchinson征<span class="tag-n">45</span></a>
+        <a href="concepts/longitudinal-melanonychia.html" class="tag tier-2">甲纵行黑甲<span class="tag-n">43</span></a>
+        <a href="concepts/tnm-staging.html" class="tag tier-2">TNM分期<span class="tag-n">40</span></a>
+        <a href="concepts/immunotherapy.html" class="tag">免疫治疗<span class="tag-n">38</span></a>
+        <a href="concepts/slnb.html" class="tag">前哨淋巴结活检<span class="tag-n">36</span></a>
+        <a href="concepts/amputation.html" class="tag">截指术<span class="tag-n">34</span></a>
+        <a href="concepts/surgical-margin.html" class="tag">手术切缘<span class="tag-n">32</span></a>
+        <a href="concepts/immunohistochemistry.html" class="tag">免疫组化<span class="tag-n">30</span></a>
+        <a href="concepts/abcdef-rule.html" class="tag">ABCDEF法则<span class="tag-n">28</span></a>
+        <a href="concepts/nail-matrix-nevus.html" class="tag">甲母痣<span class="tag-n">25</span></a>
+        <a href="concepts/targeted-therapy.html" class="tag">靶向治疗<span class="tag-n">22</span></a>
+        <a href="concepts/clark-level.html" class="tag">Clark分级<span class="tag-n">18</span></a>
+      </div>
+    </div>
+
+    <!-- 诊断方法 -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">诊断方法</h2>
+        <div class="section-count">5 种</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="method-grid">
+        <a href="methods/dermoscopy-method.html" class="method-card">
+          <div class="method-icon">🔍</div>
+          <div class="method-name">皮肤镜</div>
+          <div class="method-desc">无创、实时的甲色素病变评估金标准</div>
+        </a>
+        <a href="methods/biopsy.html" class="method-card">
+          <div class="method-icon">🔬</div>
+          <div class="method-name">病理活检</div>
+          <div class="method-desc">确诊甲下黑素瘤的最终依据</div>
+        </a>
+        <a href="methods/imaging.html" class="method-card">
+          <div class="method-icon">📡</div>
+          <div class="method-name">影像学检查</div>
+          <div class="method-desc">CT/MRI/PET-CT 评估转移</div>
+        </a>
+        <a href="methods/genetic-testing.html" class="method-card">
+          <div class="method-icon">🧬</div>
+          <div class="method-name">基因检测</div>
+          <div class="method-desc">BRAF/KIT/NRAS 突变分析</div>
+        </a>
+        <a href="methods/rcm.html" class="method-card">
+          <div class="method-icon">💎</div>
+          <div class="method-name">反射式共聚焦显微镜</div>
+          <div class="method-desc">活体组织细胞水平无创成像</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 关键学者 -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">关键学者</h2>
+        <div class="section-count">4 位</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="people-grid">
+        <a href="people/haneke.html" class="person-card">
+          <div class="person-avatar">H</div>
+          <div class="person-name">Eckart Haneke</div>
+          <div class="person-refs">甲病学奠基人</div>
+        </a>
+        <a href="people/braun.html" class="person-card">
+          <div class="person-avatar">B</div>
+          <div class="person-name">Ralph P. Braun</div>
+          <div class="person-refs">皮肤镜诊断专家</div>
+        </a>
+        <a href="people/koga.html" class="person-card">
+          <div class="person-avatar">K</div>
+          <div class="person-name">Hiroshi Koga</div>
+          <div class="person-refs">甲黑素瘤皮肤镜研究</div>
+        </a>
+        <a href="people/nakamura.html" class="person-card">
+          <div class="person-avatar">N</div>
+          <div class="person-name">Yasuhiro Nakamura</div>
+          <div class="person-refs">甲黑素瘤外科治疗</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 更新日志 -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">更新日志</h2>
+        <div class="section-count">Changelog</div>
+        <div class="section-line"></div>
+      </div>
+      <div style="font-size:14px;line-height:2;color:#555">
+        <p><strong>2026-04-09</strong> — 文献双语化：4_治疗（7篇）+ 7_基础研究（4篇）；完成甲解剖子页面（甲母质、甲床、甲皱襞、黑素细胞）；替换AI生成解剖插图（4张）</p>
+        <p><strong>2026-04-08</strong> — 文献双语化：3_免疫微环境（21篇）；甲单元总论页面上线（含2张SVG + 8条参考文献）</p>
+        <p><strong>2026-04-07</strong> — 文献双语化：1_临床与预后（40篇）+ 2_基因组与分子（28篇）；D3.js知识图谱上线</p>
+        <p><strong>2026-04-06</strong> — 215篇SUM文献整合入库（9大分类）；文献总览页面上线</p>
+        <p><strong>2026-04-05</strong> — 知识库创建：15概念 + 5方法 + 4学者 + 5篇重点论文详解</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:2em 0 1em;font-size:12px;color:#999">
+      <p>Subungual Melanoma Knowledge Base v1.0 · Built by Hugo · 2026</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

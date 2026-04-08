@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱 - 甲下黑素瘤知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.graph-container{position:relative;width:100%;height:calc(100vh - 60px);background:#f8fafc;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0}
+.graph-svg{width:100%;height:100%}
+.graph-controls{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:10}
+.graph-btn{width:36px;height:36px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.graph-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.graph-legend{position:absolute;bottom:16px;left:16px;background:#fff;border-radius:10px;padding:14px 18px;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,.06);z-index:10;font-size:13px}
+.legend-item{display:flex;align-items:center;gap:8px;margin:4px 0}
+.legend-dot{width:12px;height:12px;border-radius:50%}
+.graph-tooltip{position:absolute;background:#1e293b;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:20;max-width:280px;line-height:1.5;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.graph-info{position:absolute;top:16px;left:16px;background:#fff;border-radius:10px;padding:14px 18px;border:1px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,.06);z-index:10;font-size:13px;color:var(--muted)}
+.graph-info strong{color:var(--heading);font-size:15px}
+.node-label{font-family:'DM Sans','Noto Serif SC',sans-serif;pointer-events:none;text-anchor:middle;font-weight:600}
+.link{stroke-opacity:.35;fill:none}
+.link:hover{stroke-opacity:.8}
+</style>
+</head>
+<body>
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+<div class="sidebar-header"><a href="index.html" class="logo">🔬 SUM 知识库</a></div>
+<div class="sidebar-nav">
+<a href="index.html" class="nav-link nav-home">🏠 首页</a>
+<a href="graph.html" class="nav-link active">🕸️ 知识图谱</a>
+<div class="nav-group"><div class="nav-group-title" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="caret"></span> 核心概念 <span class="badge">15</span></div>
+<div class="nav-group-items">
+<a href="concepts/subungual-melanoma.html" class="nav-link">甲下黑素瘤</a>
+<a href="concepts/longitudinal-melanonychia.html" class="nav-link">甲纵行黑甲</a>
+<a href="concepts/nail-matrix-nevus.html" class="nav-link">甲母痣</a>
+<a href="concepts/hutchinson-sign.html" class="nav-link">Hutchinson征</a>
+<a href="concepts/abcdef-rule.html" class="nav-link">ABCDEF法则</a>
+<a href="concepts/dermoscopy.html" class="nav-link">皮肤镜检查</a>
+<a href="concepts/breslow-thickness.html" class="nav-link">Breslow厚度</a>
+<a href="concepts/clark-level.html" class="nav-link">Clark分级</a>
+<a href="concepts/tnm-staging.html" class="nav-link">TNM分期</a>
+<a href="concepts/slnb.html" class="nav-link">前哨淋巴结活检</a>
+<a href="concepts/immunohistochemistry.html" class="nav-link">免疫组化</a>
+<a href="concepts/surgical-margin.html" class="nav-link">手术切缘</a>
+<a href="concepts/amputation.html" class="nav-link">截指术</a>
+<a href="concepts/immunotherapy.html" class="nav-link">免疫治疗</a>
+<a href="concepts/targeted-therapy.html" class="nav-link">靶向治疗</a>
+</div></div>
+<div class="nav-group"><div class="nav-group-title" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="caret"></span> 文献库 <span class="badge">215</span></div>
+<div class="nav-group-items">
+<a href="literature/index.html" class="nav-link">📚 文献总览</a>
+</div></div>
+</div></nav>
+
+<div class="main">
+<div class="graph-container" id="graph">
+<div class="graph-info"><strong>🕸️ 知识图谱</strong><br>拖拽节点 · 滚轮缩放 · 点击跳转</div>
+<div class="graph-controls">
+<button class="graph-btn" onclick="zoomIn()" title="放大">+</button>
+<button class="graph-btn" onclick="zoomOut()" title="缩小">−</button>
+<button class="graph-btn" onclick="resetZoom()" title="重置">⟲</button>
+</div>
+<div class="graph-legend">
+<div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div> 核心概念</div>
+<div class="legend-item"><div class="legend-dot" style="background:#059669"></div> 诊断方法</div>
+<div class="legend-item"><div class="legend-dot" style="background:#d97706"></div> 关键学者</div>
+<div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div> 文献类别</div>
+</div>
+<div class="graph-tooltip" id="tooltip"></div>
+<svg class="graph-svg" id="svg"></svg>
+</div>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+const nodes = [
+  // Concepts (type: concept, color: #2563eb)
+  {id:"sum",label:"甲下黑素瘤",type:"concept",url:"concepts/subungual-melanoma.html",r:28,desc:"起源于甲母质黑素细胞的恶性肿瘤"},
+  {id:"lm",label:"甲纵行黑甲",type:"concept",url:"concepts/longitudinal-melanonychia.html",r:18,desc:"甲板纵向色素条带"},
+  {id:"nevus",label:"甲母痣",type:"concept",url:"concepts/nail-matrix-nevus.html",r:15,desc:"甲母质良性黑素细胞痣"},
+  {id:"hutch",label:"Hutchinson征",type:"concept",url:"concepts/hutchinson-sign.html",r:17,desc:"色素延伸至甲周皮肤"},
+  {id:"abcdef",label:"ABCDEF法则",type:"concept",url:"concepts/abcdef-rule.html",r:14,desc:"甲色素病变临床评估法则"},
+  {id:"derm",label:"皮肤镜检查",type:"concept",url:"concepts/dermoscopy.html",r:20,desc:"无创评估甲色素线条模式"},
+  {id:"breslow",label:"Breslow厚度",type:"concept",url:"concepts/breslow-thickness.html",r:19,desc:"最重要的预后指标"},
+  {id:"clark",label:"Clark分级",type:"concept",url:"concepts/clark-level.html",r:13,desc:"肿瘤侵犯解剖层次"},
+  {id:"tnm",label:"TNM分期",type:"concept",url:"concepts/tnm-staging.html",r:17,desc:"AJCC第8版分期系统"},
+  {id:"slnb",label:"前哨淋巴结",type:"concept",url:"concepts/slnb.html",r:16,desc:"区域淋巴结微转移评估"},
+  {id:"ihc",label:"免疫组化",type:"concept",url:"concepts/immunohistochemistry.html",r:16,desc:"S-100/HMB-45/SOX10/PRAME"},
+  {id:"margin",label:"手术切缘",type:"concept",url:"concepts/surgical-margin.html",r:14,desc:"切除范围与肿瘤边缘距离"},
+  {id:"amp",label:"截指术",type:"concept",url:"concepts/amputation.html",r:15,desc:"传统标准手术方式"},
+  {id:"immuno",label:"免疫治疗",type:"concept",url:"concepts/immunotherapy.html",r:17,desc:"PD-1/CTLA-4抑制剂"},
+  {id:"target",label:"靶向治疗",type:"concept",url:"concepts/targeted-therapy.html",r:15,desc:"BRAF/MEK/KIT抑制剂"},
+  // Methods (type: method, color: #059669)
+  {id:"m_derm",label:"皮肤镜",type:"method",url:"methods/dermoscopy-method.html",r:16,desc:"甲色素病变无创诊断工具"},
+  {id:"m_bio",label:"病理活检",type:"method",url:"methods/biopsy.html",r:16,desc:"确诊金标准"},
+  {id:"m_img",label:"影像学",type:"method",url:"methods/imaging.html",r:13,desc:"CT/MRI/PET-CT"},
+  {id:"m_gene",label:"基因检测",type:"method",url:"methods/genetic-testing.html",r:15,desc:"突变谱分析"},
+  {id:"m_rcm",label:"RCM",type:"method",url:"methods/rcm.html",r:12,desc:"反射式共聚焦显微镜"},
+  // People (type: person, color: #d97706)
+  {id:"haneke",label:"Haneke",type:"person",url:"people/haneke.html",r:14,desc:"甲病学奠基人"},
+  {id:"braun",label:"Braun",type:"person",url:"people/braun.html",r:14,desc:"皮肤镜诊断专家"},
+  {id:"koga",label:"Koga",type:"person",url:"people/koga.html",r:14,desc:"皮肤镜评分系统"},
+  {id:"nakamura",label:"Nakamura",type:"person",url:"people/nakamura.html",r:14,desc:"SUM外科治疗"},
+  // Literature categories (type: literature, color: #7c3aed)
+  {id:"l_clin",label:"临床与预后",type:"literature",url:"literature/clinical.html",r:16,desc:"40篇"},
+  {id:"l_gen",label:"基因组",type:"literature",url:"literature/genomics.html",r:15,desc:"28篇"},
+  {id:"l_imm",label:"免疫微环境",type:"literature",url:"literature/immune.html",r:14,desc:"21篇"},
+  {id:"l_tx",label:"治疗文献",type:"literature",url:"literature/treatment.html",r:11,desc:"7篇"},
+  {id:"l_dx",label:"诊断与AI",type:"literature",url:"literature/diagnosis.html",r:15,desc:"27篇"},
+  {id:"l_rev",label:"综述",type:"literature",url:"literature/reviews.html",r:14,desc:"21篇"},
+  {id:"l_prame",label:"PRAME",type:"literature",url:"literature/prame.html",r:15,desc:"26篇"},
+  {id:"l_dm",label:"促结缔组织增生型",type:"literature",url:"literature/desmoplastic.html",r:16,desc:"41篇"},
+];
+
+const links = [
+  // Core concept relationships
+  {source:"sum",target:"lm",v:4},{source:"sum",target:"nevus",v:3},{source:"sum",target:"hutch",v:4},
+  {source:"sum",target:"derm",v:4},{source:"sum",target:"breslow",v:4},{source:"sum",target:"tnm",v:3},
+  {source:"sum",target:"slnb",v:3},{source:"sum",target:"ihc",v:3},{source:"sum",target:"amp",v:3},
+  {source:"sum",target:"margin",v:3},{source:"sum",target:"immuno",v:3},{source:"sum",target:"target",v:3},
+  {source:"lm",target:"nevus",v:3},{source:"lm",target:"hutch",v:3},{source:"lm",target:"derm",v:3},
+  {source:"lm",target:"abcdef",v:3},{source:"hutch",target:"derm",v:2},{source:"hutch",target:"abcdef",v:2},
+  {source:"breslow",target:"clark",v:3},{source:"breslow",target:"tnm",v:4},{source:"breslow",target:"slnb",v:2},
+  {source:"breslow",target:"margin",v:3},{source:"clark",target:"tnm",v:2},
+  {source:"slnb",target:"tnm",v:2},{source:"amp",target:"margin",v:4},
+  {source:"immuno",target:"target",v:2},{source:"ihc",target:"sum",v:3},
+  // Methods to concepts
+  {source:"m_derm",target:"derm",v:4},{source:"m_derm",target:"hutch",v:2},{source:"m_derm",target:"lm",v:3},
+  {source:"m_bio",target:"ihc",v:3},{source:"m_bio",target:"breslow",v:3},{source:"m_bio",target:"sum",v:3},
+  {source:"m_img",target:"tnm",v:2},{source:"m_img",target:"slnb",v:2},
+  {source:"m_gene",target:"target",v:3},{source:"m_gene",target:"sum",v:2},
+  {source:"m_rcm",target:"derm",v:2},{source:"m_rcm",target:"m_derm",v:2},
+  // People to concepts/methods
+  {source:"haneke",target:"amp",v:3},{source:"haneke",target:"margin",v:2},{source:"haneke",target:"m_bio",v:2},
+  {source:"braun",target:"m_derm",v:3},{source:"braun",target:"hutch",v:2},{source:"braun",target:"lm",v:2},
+  {source:"koga",target:"m_derm",v:3},{source:"koga",target:"derm",v:2},{source:"koga",target:"sum",v:2},
+  {source:"nakamura",target:"amp",v:2},{source:"nakamura",target:"slnb",v:3},{source:"nakamura",target:"sum",v:2},
+  // Literature to concepts
+  {source:"l_clin",target:"sum",v:3},{source:"l_clin",target:"breslow",v:2},{source:"l_clin",target:"tnm",v:2},
+  {source:"l_gen",target:"target",v:3},{source:"l_gen",target:"m_gene",v:3},{source:"l_gen",target:"sum",v:2},
+  {source:"l_imm",target:"immuno",v:3},{source:"l_imm",target:"ihc",v:2},
+  {source:"l_tx",target:"immuno",v:3},{source:"l_tx",target:"target",v:2},{source:"l_tx",target:"amp",v:2},
+  {source:"l_dx",target:"m_derm",v:3},{source:"l_dx",target:"derm",v:2},{source:"l_dx",target:"m_rcm",v:1},
+  {source:"l_rev",target:"sum",v:3},{source:"l_rev",target:"lm",v:1},
+  {source:"l_prame",target:"ihc",v:4},{source:"l_prame",target:"m_bio",v:2},
+  {source:"l_dm",target:"sum",v:2},{source:"l_dm",target:"immuno",v:2},{source:"l_dm",target:"ihc",v:2},
+];
+
+const colors = {concept:"#2563eb",method:"#059669",person:"#d97706",literature:"#7c3aed"};
+const W=document.getElementById('graph').clientWidth, H=document.getElementById('graph').clientHeight;
+const svg=d3.select('#svg'), tooltip=d3.select('#tooltip');
+
+const g = svg.append('g');
+const zoom = d3.zoom().scaleExtent([.3,4]).on('zoom',e=>g.attr('transform',e.transform));
+svg.call(zoom);
+
+window.zoomIn=()=>svg.transition().duration(300).call(zoom.scaleBy,1.4);
+window.zoomOut=()=>svg.transition().duration(300).call(zoom.scaleBy,.7);
+window.resetZoom=()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);
+
+const sim = d3.forceSimulation(nodes)
+  .force('link',d3.forceLink(links).id(d=>d.id).distance(d=>120-d.v*10).strength(d=>d.v*.15))
+  .force('charge',d3.forceManyBody().strength(-350))
+  .force('center',d3.forceCenter(W/2,H/2))
+  .force('collision',d3.forceCollide().radius(d=>d.r+8))
+  .force('x',d3.forceX(W/2).strength(.03))
+  .force('y',d3.forceY(H/2).strength(.03));
+
+const link = g.append('g').selectAll('line').data(links).join('line')
+  .attr('class','link').attr('stroke','#94a3b8').attr('stroke-width',d=>d.v*.8);
+
+const node = g.append('g').selectAll('g').data(nodes).join('g')
+  .style('cursor','pointer')
+  .call(d3.drag().on('start',(e,d)=>{if(!e.active)sim.alphaTarget(.3).restart();d.fx=d.x;d.fy=d.y})
+    .on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y})
+    .on('end',(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+
+node.append('circle').attr('r',d=>d.r).attr('fill',d=>colors[d.type]).attr('stroke','#fff').attr('stroke-width',2)
+  .attr('opacity',.9);
+
+node.append('text').attr('class','node-label').attr('dy',d=>d.r+14).attr('fill','#334155').attr('font-size',d=>d.r>16?12:11)
+  .text(d=>d.label);
+
+node.on('mouseover',(e,d)=>{
+  tooltip.style('opacity',1).html(`<strong>${d.label}</strong><br>${d.desc}`);
+  d3.select(e.currentTarget).select('circle').transition().duration(150).attr('r',d.r*1.2).attr('opacity',1);
+  link.attr('stroke-opacity',l=>(l.source.id===d.id||l.target.id===d.id)?.7:.1);
+}).on('mousemove',e=>{
+  tooltip.style('left',(e.offsetX+16)+'px').style('top',(e.offsetY-10)+'px');
+}).on('mouseout',(e,d)=>{
+  tooltip.style('opacity',0);
+  d3.select(e.currentTarget).select('circle').transition().duration(150).attr('r',d.r).attr('opacity',.9);
+  link.attr('stroke-opacity',.35);
+}).on('click',(e,d)=>{if(d.url)window.location.href=d.url;});
+
+sim.on('tick',()=>{
+  link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+  node.attr('transform',d=>`translate(${d.x},${d.y})`);
+});
+</script>
+</body>
+</html>
